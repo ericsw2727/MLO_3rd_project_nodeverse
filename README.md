@@ -29,6 +29,33 @@
 
 </div>
 
+> **개인 보관 저장소입니다.** 팀 저장소 [encore-ai-campus/mlo-02-p3-team1](https://github.com/encore-ai-campus/mlo-02-p3-team1)의 전체 코드와 커밋 기록(게임·파이프라인·서버)을 그대로 옮겼습니다. 제 담당은 **서버 파트(`server/`)** 이며, 팀장으로 세 파트의 연동 결정을 맡았습니다. 이전 단독 서버 저장소의 기록은 [`archive/standalone-server`](../../tree/archive/standalone-server) 브랜치에 남겨 두었습니다.
+
+## 내가 맡은 부분 · 서버 파트
+
+**유성원 (팀장)** · Django 관리자 대시보드 설계·구현 · 게임 회원·배포 API · MySQL/MongoDB 조회 &nbsp; `Django 5.2` `MySQL` `MongoDB` `JavaScript`
+
+| 영역 | 한 일 | 코드 |
+|---|---|---|
+| 관리자 대시보드 `/staff/` | 전체 현황·게임별·플레이어별 분석, 실시간 학습 현황(3초 갱신), 파이프라인 알림 현황, 회원 상세 미니게임 진행도, 기간·회원/게스트·자료구조·문제 필터, CSV 내보내기 | [`telemetry/`](server/telemetry) · [`templates/telemetry/`](server/templates/telemetry) |
+| 게임 회원 API | 회원가입·로그인·아이디 찾기·비밀번호 재설정·클라우드 세이브, 로그인 기록(MySQL `game_accounts`, `game_login_history`) | [`game_auth_api.py`](server/telemetry/game_auth_api.py) |
+| 배포·업데이트 | 게임 릴리스·리소스 팩 등록과 활성화, 업데이트 매니페스트(60초 캐시·ETag), 공개 다운로드 페이지 | [`releases.py`](server/telemetry/releases.py) · [`game_api.py`](server/telemetry/game_api.py) |
+| 데이터 연동 | 회원은 MySQL, 학습 기록은 MongoDB로 나누고, 실시간 화면은 파이프라인이 채운 `rt_*`만 읽도록 설계. `pipeline_learning_events` 조회 인덱스 | [`mongo.py`](server/telemetry/mongo.py) · [`live.py`](server/telemetry/live.py) · [`pipeline_events.py`](server/telemetry/pipeline_events.py) |
+| 보안·운영 | 관리자 초대 코드 가입, 세션 인증·CSRF, 서버 간 API 키는 환경 변수에만 보관, 공개 JS의 외부 AI 호출 비활성화, 404·403·400·500 오류 페이지 | [`accounts/`](server/accounts) · [`templates/errors/`](server/templates/errors) |
+| 소개 웹사이트 통합 | 팀원이 만든 게임 소개·체험 페이지를 Django에 통합(`/`)하고 관리자 화면과 연결 | [`website/`](server/website) · [`sync_website.py`](server/docs/sync_website.py) |
+| 문서·조율 | 서버 연동 안내, 게임 로그인·MongoDB 연동 규약, 팀 인수인계 PDF·결과 보고서, 파이프라인 요청서 | [`server/docs/`](server/docs) · [요청서](docs/requests/2026-11-23_server-to-pipeline_observatory-alerts.md) |
+
+**설계에서 신경 쓴 점**
+- **책임 분리:** 게임은 DB에 직접 쓰지 않고, 학습 로그는 수집 API → 파이프라인으로만 들어옵니다. Django는 회원·세이브·업데이트 요청만 직접 받고, 실시간 화면은 집계가 끝난 MongoDB `rt_*`만 읽습니다(Delta 직접 조회 없음).
+- **지표의 정확성:** 상태 색이 두 번 세어지던 문제를 고쳤고, 풀이 시간이 빈 완료 기록은 시작~종료 시각으로 보완했습니다. 계정에 연결되지 않은 플레이는 게스트로 구분했습니다.
+- **비밀값 보호:** 서버 간 API 키는 서버·파이프라인 환경 변수에만 두고, 공개 페이지 JS에는 넣지 않았습니다.
+
+자세히: [서버 설명서](server/README.md) · [서버 파트 연동 안내](server/docs/server-integration.md) · [대시보드 화면](docs/screenshots/README.md)
+
+<sub>아래부터는 팀 공통 README입니다. 파이프라인 처리량·복구 수치는 파이프라인 파트(이어진·서정길)의 결과입니다.</sub>
+
+---
+
 ## 숫자로 보는 코딱지
 
 | 🎮 미니게임 | 🏝 3D 월드 | ⚡ 실시간 처리 | ⏱ 대시보드 반영 |
