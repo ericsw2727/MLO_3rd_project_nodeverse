@@ -2,61 +2,187 @@
 
 <img src="docs/readme/kkodakji-keyart.jpg" width="900" alt="코딱지 키 아트: 코딩의 원리를 딱 깨우치는 지름길">
 
-# 코딱지
+# 코딱지 · 서버 파트
 
-### 코딩의 원리를 딱 깨우치는 지름길
+### 게임 플레이 기록을 학습 진단으로 보여 주는 Django 관리자 서버
 
-**외우지 말고, 움직여라. 코딩이 딱 이해된다!**
+**유성원 (팀장)** · 관리자 대시보드 · 게임 회원·업데이트 API · MySQL / MongoDB 연동
 
-게임을 하다 보면 자료구조·알고리즘·SQL이 손에 익고, 그 모든 플레이가 실시간 데이터 파이프라인을 타고 학습 진단이 됩니다.
-
-![Godot](https://img.shields.io/badge/Godot-4.7.2-478CBF?logo=godotengine&logoColor=white)
-![Kafka](https://img.shields.io/badge/Apache_Kafka-3.9.1-231F20?style=flat&logo=apachekafka&logoColor=white)
-![Spark](https://img.shields.io/badge/Apache_Spark-3.5.3-E25A1C?logo=apachespark&logoColor=white)
-![Delta Lake](https://img.shields.io/badge/Delta_Lake-3.2.1-00ADD4)
-![MongoDB](https://img.shields.io/badge/MongoDB-7.0-47A248?logo=mongodb&logoColor=white)
-![MySQL](https://img.shields.io/badge/MySQL-8.4-4479A1?logo=mysql&logoColor=white)
 ![Django](https://img.shields.io/badge/Django-5.2-092E20?logo=django&logoColor=white)
 ![Python](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-8.4-4479A1?logo=mysql&logoColor=white)
+![MongoDB](https://img.shields.io/badge/MongoDB-7.0-47A248?logo=mongodb&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)
 
-[**▶ itch.io에서 플레이**](https://kingdoms1212.itch.io/kkotackji) &nbsp;·&nbsp; [**📊 관리자 대시보드 둘러보기**](#한눈에-보기) &nbsp;·&nbsp; [**🏗 아키텍처**](#아키텍처) &nbsp;·&nbsp; [**🎬 홍보 숏츠**](docs/presentation/%EC%BD%94%EB%94%B1%EC%A7%80_%ED%99%8D%EB%B3%B4_%EC%88%8F%EC%B8%A0_30%EC%B4%88.mp4)
-
-<table align="center"><tr>
-<td align="center" valign="middle"><img src="docs/readme/kkodakji-play.gif" width="500" alt="코딱지 플레이 장면: 3D 섬 월드와 스택 스테이지 자동 풀이"><br><sub>플레이 장면</sub></td>
-<td align="center" valign="middle"><video src="https://github.com/user-attachments/assets/6a87fe49-bf94-4d1b-82d7-96e51b00c655" controls muted width="300"></video><br><sub>30초 홍보 숏츠 (▶ 누른 뒤 🔈 누르면 소리)</sub></td>
-</tr></table>
-
+[**🙋 내가 맡은 일**](#내가-맡은-일) &nbsp;·&nbsp; [**🖥 만든 화면**](#만든-화면) &nbsp;·&nbsp; [**💡 문제 해결**](#설계와-문제-해결) &nbsp;·&nbsp; [**📂 코드 위치**](#코드-둘러보기) &nbsp;·&nbsp; [**🎮 프로젝트 전체**](#프로젝트-전체-팀) &nbsp;·&nbsp; [**▶ 게임 플레이**](https://kingdoms1212.itch.io/kkotackji)
 
 </div>
 
-> **개인 보관 저장소입니다.** 팀 저장소 [encore-ai-campus/mlo-02-p3-team1](https://github.com/encore-ai-campus/mlo-02-p3-team1)의 전체 코드와 커밋 기록(게임·파이프라인·서버)을 그대로 옮겼습니다. 제 담당은 **서버 파트(`server/`)** 이며, 팀장으로 세 파트의 연동 결정을 맡았습니다. 이전 단독 서버 저장소의 기록은 [`archive/standalone-server`](../../tree/archive/standalone-server) 브랜치에 남겨 두었습니다.
+> [!NOTE]
+> MLO 2기 3차 팀 프로젝트(4인)를 개인 저장소로 옮겨 둔 곳입니다. 팀 저장소 [encore-ai-campus/mlo-02-p3-team1](https://github.com/encore-ai-campus/mlo-02-p3-team1)의 **게임·파이프라인·서버 전체 코드와 커밋 기록**이 그대로 들어 있습니다.
+> 이 README는 **제가 맡은 서버 파트(`server/`)** 를 먼저 소개하고, 팀 전체 내용은 [아래](#프로젝트-전체-팀)에 이어 둡니다.
 
-## 내가 맡은 부분 · 서버 파트
+<br>
 
-**유성원 (팀장)** · Django 관리자 대시보드 설계·구현 · 게임 회원·배포 API · MySQL/MongoDB 조회 &nbsp; `Django 5.2` `MySQL` `MongoDB` `JavaScript`
+## 내가 맡은 일
 
-| 영역 | 한 일 | 코드 |
-|---|---|---|
-| 관리자 대시보드 `/staff/` | 전체 현황·게임별·플레이어별 분석, 실시간 학습 현황(3초 갱신), 파이프라인 알림 현황, 회원 상세 미니게임 진행도, 기간·회원/게스트·자료구조·문제 필터, CSV 내보내기 | [`telemetry/`](server/telemetry) · [`templates/telemetry/`](server/templates/telemetry) |
-| 게임 회원 API | 회원가입·로그인·아이디 찾기·비밀번호 재설정·클라우드 세이브, 로그인 기록(MySQL `game_accounts`, `game_login_history`) | [`game_auth_api.py`](server/telemetry/game_auth_api.py) |
-| 배포·업데이트 | 게임 릴리스·리소스 팩 등록과 활성화, 업데이트 매니페스트(60초 캐시·ETag), 공개 다운로드 페이지 | [`releases.py`](server/telemetry/releases.py) · [`game_api.py`](server/telemetry/game_api.py) |
-| 데이터 연동 | 회원은 MySQL, 학습 기록은 MongoDB로 나누고, 실시간 화면은 파이프라인이 채운 `rt_*`만 읽도록 설계. `pipeline_learning_events` 조회 인덱스 | [`mongo.py`](server/telemetry/mongo.py) · [`live.py`](server/telemetry/live.py) · [`pipeline_events.py`](server/telemetry/pipeline_events.py) |
-| 보안·운영 | 관리자 초대 코드 가입, 세션 인증·CSRF, 서버 간 API 키는 환경 변수에만 보관, 공개 JS의 외부 AI 호출 비활성화, 404·403·400·500 오류 페이지 | [`accounts/`](server/accounts) · [`templates/errors/`](server/templates/errors) |
-| 소개 웹사이트 통합 | 팀원이 만든 게임 소개·체험 페이지를 Django에 통합(`/`)하고 관리자 화면과 연결 | [`website/`](server/website) · [`sync_website.py`](server/docs/sync_website.py) |
-| 문서·조율 | 서버 연동 안내, 게임 로그인·MongoDB 연동 규약, 팀 인수인계 PDF·결과 보고서, 파이프라인 요청서 | [`server/docs/`](server/docs) · [요청서](docs/requests/2026-11-23_server-to-pipeline_observatory-alerts.md) |
+<table>
+<tr>
+<td width="25%" align="center"><b>역할</b><br>팀장 · 서버 파트</td>
+<td width="25%" align="center"><b>기간</b><br>2026.11.09 ~ 11.26</td>
+<td width="25%" align="center"><b>담당 폴더</b><br><a href="server/"><code>server/</code></a></td>
+<td width="25%" align="center"><b>내 커밋</b><br>29개 (<code>[서버]</code>)</td>
+</tr>
+</table>
 
-**설계에서 신경 쓴 점**
-- **책임 분리:** 게임은 DB에 직접 쓰지 않고, 학습 로그는 수집 API → 파이프라인으로만 들어옵니다. Django는 회원·세이브·업데이트 요청만 직접 받고, 실시간 화면은 집계가 끝난 MongoDB `rt_*`만 읽습니다(Delta 직접 조회 없음).
-- **지표의 정확성:** 상태 색이 두 번 세어지던 문제를 고쳤고, 풀이 시간이 빈 완료 기록은 시작~종료 시각으로 보완했습니다. 계정에 연결되지 않은 플레이는 게스트로 구분했습니다.
-- **비밀값 보호:** 서버 간 API 키는 서버·파이프라인 환경 변수에만 두고, 공개 페이지 JS에는 넣지 않았습니다.
+게임(Godot) → 파이프라인(Kafka·Spark) → **서버(Django)** 로 이어지는 구조에서, 마지막 단계인 **관리자 서버 전체**를 설계하고 만들었습니다. 팀장으로서 세 파트가 어떤 데이터를 어디에 쓰고 읽을지도 정리했습니다.
 
-자세히: [서버 설명서](server/README.md) · [서버 파트 연동 안내](server/docs/server-integration.md) · [대시보드 화면](docs/screenshots/README.md)
+| | 한 일 |
+|---|---|
+| 📊 **관리자 대시보드** | 전체 현황 · 게임 분석 · 플레이어 · 행동 로그 · 실시간 현황(3초 갱신) · 파이프라인 알림 · 게임 다운로드 · 릴리스 관리 탭 |
+| 🔐 **게임 회원 API** | 회원가입 · 로그인 · 아이디 찾기 · 비밀번호 재설정 · 클라우드 세이브, 로그인 시도 기록과 시도 횟수 제한 |
+| 🚀 **업데이트 배포** | 릴리스 · 리소스 팩 등록과 활성화, 게임이 시작할 때 확인하는 매니페스트 API(60초 캐시·ETag), 다운로드 페이지 |
+| 🗄 **DB 연동** | 회원은 MySQL, 플레이 기록은 MongoDB로 나누고, 파이프라인이 만든 컬렉션을 회원과 연결해 집계 |
+| 🌐 **웹사이트 통합** | 팀원이 만든 게임 소개 페이지를 Django에 합치고 관리자 로그인과 연결 |
+| 🤝 **팀 조율** | 연동 규약 · 인수인계 PDF · 결과 보고서 · 파트 간 요청서 작성 |
 
-<sub>아래부터는 팀 공통 README입니다. 파이프라인 처리량·복구 수치는 파이프라인 파트(이어진·서정길)의 결과입니다.</sub>
+<br>
+
+## 만든 화면
+
+| 전체 현황 | 실시간 현황 |
+|:---:|:---:|
+| <img src="docs/readme/dashboard-overview.jpg" width="420" alt="관리자 전체 현황: 해결률·오답률·재시작 지표와 추이 그래프"> | <img src="docs/readme/dashboard-live.jpg" width="420" alt="실시간 현황: 성공률과 실패 급증 경고"> |
+| 기간 · 회원/게스트 · 분야 필터, 그래프 드래그 확대, 지표를 누르면 상세 패널 | 3초마다 갱신, 미니게임별 성공률과 실패 급증 경고 |
+| **행동 로그** | **DB 구성** |
+| <img src="docs/readme/dashboard-events.jpg" width="420" alt="행동 로그 탐색: 기간·플레이어·게임 필터와 이벤트 표, CSV 내보내기"> | <img src="docs/readme/server-db-structure.png" width="420" alt="DB 구성: MySQL 회원·관리자 테이블과 MongoDB 플레이 기록 컬렉션"> |
+| 이벤트 한 줄씩 펼쳐 보기, 필터 즐겨찾기, CSV 내보내기 | MySQL(회원·관리자)과 MongoDB(세션·문제 실행·시도·이벤트) 설계 (초기안) |
+
+<sub>대시보드 화면은 로컬에서 합성 데모 데이터로 띄운 모습입니다.</sub>
+
+<br>
+
+## 서버가 맡은 흐름
+
+```mermaid
+flowchart LR
+    G["🎮 게임<br/>(Godot)"]
+    P["⚙️ 파이프라인<br/>수집 API · Kafka · Spark"]
+    DB[("🗄 MySQL · MongoDB<br/>DB 서버")]
+    D["🖥 Django 서버<br/><b>내 담당</b>"]
+    A["📊 관리자 대시보드<br/>/staff/"]
+    O["🔭 관측소"]
+
+    G -- "학습 이벤트" --> P
+    P -- "적재" --> DB
+    G <-- "회원가입 · 로그인 · 세이브<br/>업데이트 확인" --> D
+    D <-- "회원 저장 · 기록 조회" --> DB
+    O -- "경고" --> D
+    D --> A
+
+    classDef mine fill:#0f766e,stroke:#0f766e,color:#fff,font-weight:bold;
+    class D,A mine;
+```
+
+- 게임은 DB에 직접 쓰지 않습니다. 학습 로그는 파이프라인으로만 들어오고, Django는 **회원 · 세이브 · 업데이트 요청만** 직접 받습니다.
+- 실시간 화면은 파이프라인이 집계를 마친 MongoDB `rt_*` 컬렉션만 읽습니다. 서버가 무거운 계산을 다시 하지 않게 하려는 선택입니다.
+
+<br>
+
+## 설계와 문제 해결
+
+<table>
+<tr>
+<td width="50%" valign="top">
+
+**① 실제 플레이가 화면에 안 나오던 문제**
+
+게임 기록은 파이프라인 컬렉션(`pipeline_learning_events`)에만 쌓이는데, 대시보드는 예전 컬렉션만 읽고 있었습니다. 게임이 보내는 기기 ID를 로그인 기록으로 회원과 연결하는 모듈([`pipeline_events.py`](server/telemetry/pipeline_events.py))을 만들어 실제 플레이가 집계되게 했습니다.
+
+</td>
+<td width="50%" valign="top">
+
+**② 같은 플레이가 두 번 세지던 문제**
+
+파이프라인이 이미 옮겨 둔 기록을 서버가 한 번 더 더해 회원 플레이가 이중으로 집계됐습니다. 이미 반영된 실행은 건너뛰도록 고치고 테스트를 추가했습니다.
+
+</td>
+</tr>
+<tr>
+<td valign="top">
+
+**③ 평균 풀이 시간이 비어 있던 문제**
+
+파이프라인이 만든 완료 기록에는 풀이 시간 값이 없어 "미수집"으로 나왔습니다. 원본 이벤트 경로와 같은 규칙(종료 시각 − 시작 시각)으로 보완했습니다.
+
+</td>
+<td valign="top">
+
+**④ 조회가 느려지던 문제**
+
+회원 상세 · 행동 로그가 자주 찾는 칸(플레이어 · 시각 · 게임 · 실행 ID)에 인덱스가 없었습니다. 서버 점검 명령이 인덱스를 만들도록 하고 공용 DB에 적용했습니다.
+
+</td>
+</tr>
+<tr>
+<td valign="top">
+
+**⑤ 회원과 게스트 구분**
+
+가입 계정에 연결되지 않은 플레이를 게스트로 판별해 회원만 / 게스트만 / 전체 필터를 넣었습니다. 학습 지표가 체험 플레이에 섞이지 않게 하기 위해서입니다.
+
+</td>
+<td valign="top">
+
+**⑥ 비밀값과 오류 화면**
+
+서버 간 API 키는 환경 변수에만 두고, 공개 페이지 JS의 외부 AI 호출은 막았습니다. 404 · 403 · 500 화면을 따로 만들고, 500 화면은 DB가 멈춰도 열리게 했습니다.
+
+</td>
+</tr>
+</table>
+
+<br>
+
+## 코드 둘러보기
+
+```text
+server/
+├── telemetry/                  대시보드 · 게임 API의 중심
+│   ├── views.py                관리자 화면
+│   ├── overview.py             전체 현황 지표 계산
+│   ├── live.py                 실시간 현황 (MongoDB rt_*)
+│   ├── pipeline_events.py      파이프라인 기록 ↔ 회원 연결
+│   ├── pipeline_alerts.py      관측소 경고 중계
+│   ├── game_auth_api.py        회원가입 · 로그인 · 클라우드 세이브
+│   ├── game_api.py             업데이트 매니페스트
+│   ├── releases.py             릴리스 · 리소스 팩 관리
+│   └── mongo.py                MongoDB 연결 · 인덱스
+├── accounts/                   관리자 가입(초대 코드) · 로그인
+├── templates/                  화면 템플릿 (telemetry, errors, portal …)
+├── static/                     대시보드 CSS · JS
+├── website/                    통합한 게임 소개 사이트 원본
+└── docs/                       연동 규약 · 인수인계 · DB 설계 문서
+```
+
+자세히: [서버 설명서](server/README.md) · [서버 파트 연동 안내](server/docs/server-integration.md) · [게임 로그인 연동 규약](server/docs/game-login-integration.md) · [MongoDB 연동 규약](server/docs/mongodb-integration.md)
+
+<br>
 
 ---
 
-## 숫자로 보는 코딱지
+## 프로젝트 전체 (팀)
+
+**코딱지**는 자료구조 · 알고리즘 · SQL을 3D 섬 월드와 미니게임으로 배우는 교육용 게임입니다. 플레이 기록은 실시간 데이터 파이프라인을 거쳐 관리자 화면의 학습 진단이 됩니다.
+
+<table align="center"><tr>
+<td align="center" valign="middle"><img src="docs/readme/kkodakji-play.gif" width="420" alt="코딱지 플레이 장면: 3D 섬 월드와 스택 스테이지 자동 풀이"><br><sub>플레이 장면</sub></td>
+<td align="center" valign="middle"><img src="docs/readme/game-lobby.jpg" width="420" alt="코딱지 로비와 3D 섬 월드"><br><sub>3D 월드 로비</sub></td>
+</tr></table>
+
+<sub>아래 파이프라인 처리량 · 장애 복구 수치는 파이프라인 파트(이어진 · 서정길)의 결과입니다.</sub>
+
+### 숫자로 보는 코딱지
 
 | 🎮 미니게임 | 🏝 3D 월드 | ⚡ 실시간 처리 | ⏱ 대시보드 반영 |
 |:---:|:---:|:---:|:---:|
@@ -65,39 +191,12 @@
 
 <sub>모든 수치는 같은 로컬 PC(Windows 11 ARM64, WSL2 Docker, Spark 4코어)에서 직접 잰 값입니다. 운영 환경 수치가 아닙니다. 근거: [구조 비교와 최적화](docs/presentation/NODEVERSE_파이프라인_구조비교_최적화.md), [Silver MERGE·압축 보완](docs/changes/2026-11-21_silver_merge_scaling.md)</sub>
 
-## 이 프로젝트가 특별한 이유
+### 이 프로젝트가 특별한 이유
 
 - 🛡 **장애에 강합니다.** 게임은 기록을 디스크 큐에 먼저 쓰고, 수집기는 Kafka 복제가 끝난 뒤에만 받았다고 답합니다. Spark가 멈춰도 Kafka 7일 보관과 쿼리별 체크포인트로 이어서 처리하고, 같은 기록이 여러 번 와도 한 번만 반영합니다. → [장애 복구](#장애-복구)
 - ⚡ **실시간입니다.** 수집 API → Kafka → Spark Structured Streaming + Delta Lake(Bronze·Silver·Gold) → MongoDB를 거쳐, 게임 속 행동이 십몇 초 안에 관리자 실시간 화면에 올라옵니다. 늦게 도착한 기록까지 따로 다룹니다. → [지연 이벤트](#지연-이벤트)
 - 🧠 **학습을 진단합니다.** 게임별 해결률·오답률·재시작·다시 하기로 "어느 게임, 어느 조작에서 막히는지"를 데이터로 보여 줍니다. 되돌리기처럼 판정이 없는 조작은 오답률에서 뺍니다. → [학습 지표](#학습-지표)
 - 🎮 **진짜 게임입니다.** Godot 3D 섬 월드와 미니게임, 회원가입·클라우드 세이브, 시작할 때 확인하는 자동 업데이트·리소스 팩까지 갖췄습니다. → [게임 설명서](game/README.md)
-
-## 한눈에 보기
-
-| 3D 월드 로비 | 스택 스테이지 (DS-03) |
-|:---:|:---:|
-| <img src="docs/readme/game-lobby.jpg" width="420" alt="코딱지 로비와 3D 섬 월드"> | <img src="docs/readme/game-stage-st03.jpg" width="420" alt="스택 스테이지 플레이 화면"> |
-| **관리자 전체 현황** (재시작·다시 하기·오답률) | **실시간 현황** (성공률·실패 급증 경고) |
-| <img src="docs/readme/dashboard-overview.jpg" width="420" alt="관리자 전체 현황"> | <img src="docs/readme/dashboard-live.jpg" width="420" alt="관리자 실시간 현황"> |
-
-<sub>대시보드 화면은 로컬에서 합성 데모 데이터로 띄운 모습입니다.</sub>
-
----
-
-## 빠른 시작
-
-MLO 2기 3차 프로젝트 1팀 통합 저장소입니다. 서비스 이름은 **코딱지**이고, 이전 이름은 NODEVERSE입니다.
-게임·관리자 대시보드·관측소·소개 페이지의 화면 표기는 코딱지입니다. 저장소·폴더·파일 이름과 코드 식별자(`nodeverse.code-workspace`, `NodeverseWorld.tscn`, `nodeverse_logs`, 내보내기 파일 `NODEVERSE.exe` 등)에는 이전 이름이 남아 있습니다.
-
-```bash
-git lfs install        # game/ 의 Godot 에셋은 LFS로 받습니다
-git clone https://github.com/encore-ai-campus/mlo-02-p3-team1.git
-code mlo-02-p3-team1/nodeverse.code-workspace
-```
-
-> 처음 받는 사람은 [설치 가이드](docs/SETUP_GUIDE.md)부터 보세요. 한 PC에서 전체를 띄우려면 저장소 루트의 **`전체실행.cmd`** 를 더블클릭하세요(중지: `전체중지.cmd`, 상태: `상태확인.cmd`, DB 조회: `DB조회화면.cmd`·`DB조회_몽고.cmd`·`DB조회_MySQL.cmd`, 자세히: [Windows 로컬 실행 가이드](docs/LOCAL_RUN_WINDOWS_ARM.md)).
-
----
 
 ## 구성과 팀
 
@@ -126,6 +225,7 @@ code mlo-02-p3-team1/nodeverse.code-workspace
 
 - 작업 브랜치는 `game/…`, `pipeline/…`, `server/…`, `contracts/…`, `docs/…` 접두어를 쓰고 PR로 `main`에 합칩니다. `contracts/`를 바꾸는 PR은 세 파트 모두 리뷰합니다.
 - `.env`·API 키는 절대 커밋하지 않습니다. `.env.example`만 올립니다.
+
 
 ---
 
@@ -246,6 +346,23 @@ code mlo-02-p3-team1/nodeverse.code-workspace
 - 서버·게임 CI를 실제 테스트로 확장 (SV-4)
 - `game/website`와 `server/website` 중복 정리
 - 파이프라인 진행 현황판(실시간 현황의 파이프라인 탭): 요청 검토 완료, 보류
+
+
+---
+
+## 빠른 시작
+
+MLO 2기 3차 프로젝트 1팀 통합 저장소입니다. 서비스 이름은 **코딱지**이고, 이전 이름은 NODEVERSE입니다.
+게임·관리자 대시보드·관측소·소개 페이지의 화면 표기는 코딱지입니다. 저장소·폴더·파일 이름과 코드 식별자(`nodeverse.code-workspace`, `NodeverseWorld.tscn`, `nodeverse_logs`, 내보내기 파일 `NODEVERSE.exe` 등)에는 이전 이름이 남아 있습니다.
+
+```bash
+git lfs install        # game/ 의 Godot 에셋은 LFS로 받습니다
+git clone https://github.com/encore-ai-campus/mlo-02-p3-team1.git
+code mlo-02-p3-team1/nodeverse.code-workspace
+```
+
+> 처음 받는 사람은 [설치 가이드](docs/SETUP_GUIDE.md)부터 보세요. 한 PC에서 전체를 띄우려면 저장소 루트의 **`전체실행.cmd`** 를 더블클릭하세요(중지: `전체중지.cmd`, 상태: `상태확인.cmd`, DB 조회: `DB조회화면.cmd`·`DB조회_몽고.cmd`·`DB조회_MySQL.cmd`, 자세히: [Windows 로컬 실행 가이드](docs/LOCAL_RUN_WINDOWS_ARM.md)).
+
 
 ---
 
