@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-labelledby="title desc">
+<title id="title">NODEVERSE</title><desc id="desc">Learn by playing. Diagnose with data. GAME, PIPELINE, SERVER.</desc>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f3d46"/><stop offset="1" stop-color="#0f766e"/></linearGradient></defs>
+<rect width="1200" height="320" rx="16" fill="url(#bg)"/>
+<g fill="none" stroke="#5eead4" stroke-opacity="0.18">
+<path d="M640 40L760 110L700 230L560 200Z M760 110L900 70M700 230L860 270M560 200L470 280"/>
+</g>
+<g fill="#5eead4" fill-opacity="0.35"><circle cx="640" cy="40" r="5"/><circle cx="760" cy="110" r="6"/><circle cx="700" cy="230" r="5"/><circle cx="560" cy="200" r="4"/><circle cx="900" cy="70" r="3"/><circle cx="860" cy="270" r="3"/><circle cx="470" cy="280" r="3"/></g>
+<g font-family="Segoe UI,Arial,sans-serif">
+<text x="56" y="70" fill="#99f6e4" font-size="13" font-weight="600" letter-spacing="4">MLO 3RD TEAM PROJECT  /  SERVER PART</text>
+<text x="52" y="160" fill="#ffffff" font-size="76" font-weight="800" letter-spacing="-1">NODEVERSE</text>
+<text x="56" y="208" fill="#ccfbf1" font-size="22" font-weight="500">Learn by playing. Diagnose with data.</text>
+<rect x="56" y="246" width="36" height="3" rx="1.5" fill="#fbbf24"/>
+<text x="106" y="253" fill="#a7d8d2" font-size="14" letter-spacing="1">DJANGO   /   MYSQL   /   MONGODB   /   KAFKA   /   SPARK</text>
+</g>
+<g font-family="Segoe UI,Arial,sans-serif">
+<rect x="930" y="56" width="214" height="52" rx="10" fill="#ffffff" fill-opacity="0.08" stroke="#ffffff" stroke-opacity="0.15"/>
+<text x="950" y="88" fill="#99f6e4" font-size="11">01</text><text x="980" y="89" fill="#e6fffb" font-size="16" font-weight="600" letter-spacing="2">GAME</text>
+<rect x="930" y="134" width="214" height="52" rx="10" fill="#ffffff" fill-opacity="0.08" stroke="#ffffff" stroke-opacity="0.15"/>
+<text x="950" y="166" fill="#99f6e4" font-size="11">02</text><text x="980" y="167" fill="#e6fffb" font-size="16" font-weight="600" letter-spacing="2">PIPELINE</text>
+<rect x="930" y="212" width="214" height="52" rx="10" fill="#fbbf24"/>
+<text x="950" y="244" fill="#0f3d46" font-size="11" font-weight="700">03</text><text x="980" y="245" fill="#0f3d46" font-size="16" font-weight="800" letter-spacing="2">SERVER</text>
+<path d="M1037 108v26M1037 186v26" stroke="#99f6e4" stroke-width="2" stroke-dasharray="3 3"/>
+</g>
+</svg>

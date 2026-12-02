@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="docs/readme/kkodakji-keyart.jpg" width="900" alt="코딱지 키 아트: 코딩의 원리를 딱 깨우치는 지름길">
+<img src="docs/readme/nodeverse-banner.svg" width="900" alt="NODEVERSE: Learn by playing. Diagnose with data.">
 
-# 코딱지 · 서버 파트
+# NODEVERSE · 서버 파트
 
 ### 게임 플레이 기록을 학습 진단으로 보여 주는 Django 관리자 서버
 
@@ -173,16 +173,16 @@ server/
 
 ## 프로젝트 전체 (팀)
 
-**코딱지**는 자료구조 · 알고리즘 · SQL을 3D 섬 월드와 미니게임으로 배우는 교육용 게임입니다. 플레이 기록은 실시간 데이터 파이프라인을 거쳐 관리자 화면의 학습 진단이 됩니다.
+**NODEVERSE**는 자료구조 · 알고리즘 · SQL을 3D 섬 월드와 미니게임으로 배우는 교육용 게임입니다. 플레이 기록은 실시간 데이터 파이프라인을 거쳐 관리자 화면의 학습 진단이 됩니다.
 
 <table align="center"><tr>
-<td align="center" valign="middle"><img src="docs/readme/kkodakji-play.gif" width="420" alt="코딱지 플레이 장면: 3D 섬 월드와 스택 스테이지 자동 풀이"><br><sub>플레이 장면</sub></td>
-<td align="center" valign="middle"><img src="docs/readme/game-lobby.jpg" width="420" alt="코딱지 로비와 3D 섬 월드"><br><sub>3D 월드 로비</sub></td>
+<td align="center" valign="middle"><img src="docs/readme/kkodakji-play.gif" width="420" alt="NODEVERSE 플레이 장면: 3D 섬 월드와 스택 스테이지 자동 풀이"><br><sub>플레이 장면</sub></td>
+<td align="center" valign="middle"><img src="docs/readme/game-lobby.jpg" width="420" alt="NODEVERSE 로비와 3D 섬 월드"><br><sub>3D 월드 로비</sub></td>
 </tr></table>
 
 <sub>아래 파이프라인 처리량 · 장애 복구 수치는 파이프라인 파트(이어진 · 서정길)의 결과입니다.</sub>
 
-### 숫자로 보는 코딱지
+### 숫자로 보는 NODEVERSE
 
 | 🎮 미니게임 | 🏝 3D 월드 | ⚡ 실시간 처리 | ⏱ 대시보드 반영 |
 |:---:|:---:|:---:|:---:|
@@ -200,7 +200,7 @@ server/
 
 ## 구성과 팀
 
-코딱지는 **자료구조·알고리즘·SQL·데이터 탐색**을 3D 섬 월드와 2D 미니게임으로 배우는 교육용 게임 플랫폼입니다.
+NODEVERSE는 **자료구조·알고리즘·SQL·데이터 탐색**을 3D 섬 월드와 2D 미니게임으로 배우는 교육용 게임 플랫폼입니다.
 플레이어가 게임에서 하는 학습 행동(문제 시작, 조작 성공·실패, 힌트, 시도 결과)을 이벤트로 수집하고,
 실시간 파이프라인에서 검증·집계해 관리자 대시보드에서 게임별 학습 현황과 어려운 게임을 확인합니다.
 게임·파이프라인·서버를 폴더별로 나눈 모노레포이며, 각 폴더 설명서에 실행 방법과 상세 설명이 있습니다.
@@ -219,7 +219,7 @@ server/
 |:---:|---|---|
 | <a href="https://github.com/ericsw2727"><img src="https://github.com/ericsw2727.png?size=40" width="32" alt="ericsw2727"><br>@ericsw2727</a> | 유성원 (팀장) | 팀 리드 · Django 관리자 대시보드 설계·구현 · 회원·배포 API와 DB 조회 |
 | <a href="https://github.com/kingdoms1212"><img src="https://github.com/kingdoms1212.png?size=40" width="32" alt="kingdoms1212"><br>@kingdoms1212</a> | 서정길 | 프로젝트 총괄·통합 검토 · 학습 지표 설계(오답률·재시작·다시 하기) · 신뢰성 개선과 문서·발표 |
-| <a href="https://github.com/junbum8398-blip"><img src="https://github.com/junbum8398-blip.png?size=40" width="32" alt="junbum8398-blip"><br>@junbum8398-blip</a> | 박준범 | 코딱지 월드 게임 기획·구현 · 회원 로그인·클라우드 세이브·자동 업데이트 · 학습 이벤트 송신과 파이프라인 연동 |
+| <a href="https://github.com/junbum8398-blip"><img src="https://github.com/junbum8398-blip.png?size=40" width="32" alt="junbum8398-blip"><br>@junbum8398-blip</a> | 박준범 | NODEVERSE 월드 게임 기획·구현 · 회원 로그인·클라우드 세이브·자동 업데이트 · 학습 이벤트 송신과 파이프라인 연동 |
 | <a href="https://github.com/jobless-fish"><img src="https://github.com/jobless-fish.png?size=40" width="32" alt="jobless-fish"><br>@jobless-fish</a> | 이어진 | 실시간 수집·스트리밍 파이프라인 구현 · 원격 DB 적재와 장애 복구 · 실시간 관측소와 알림 |
 
 
@@ -352,8 +352,7 @@ server/
 
 ## 빠른 시작
 
-MLO 2기 3차 프로젝트 1팀 통합 저장소입니다. 서비스 이름은 **코딱지**이고, 이전 이름은 NODEVERSE입니다.
-게임·관리자 대시보드·관측소·소개 페이지의 화면 표기는 코딱지입니다. 저장소·폴더·파일 이름과 코드 식별자(`nodeverse.code-workspace`, `NodeverseWorld.tscn`, `nodeverse_logs`, 내보내기 파일 `NODEVERSE.exe` 등)에는 이전 이름이 남아 있습니다.
+MLO 2기 3차 프로젝트 1팀 통합 저장소입니다. 프로젝트 이름은 **NODEVERSE**입니다.
 
 ```bash
 git lfs install        # game/ 의 Godot 에셋은 LFS로 받습니다
